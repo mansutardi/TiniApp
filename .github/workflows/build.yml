@@ -15,8 +15,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: gradle assembleRelease --no-daemon
+      - name: Build
+        run: |
+          F=$(find . -name settings.gradle -not -path './.git/*' | head -1)
+          [ -n "$F" ] || { echo "settings.gradle tidak ditemukan"; ls -R; exit 1; }
+          cd "$(dirname "$F")"
+          gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: TiniApp
-          path: app/build/outputs/apk/release/*.apk
+          path: "**/build/outputs/apk/release/*.apk"
