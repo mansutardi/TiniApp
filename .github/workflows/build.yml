@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ekstrak zip
+        run: |
+          [ -f TiniApp.zip ] && unzip -oq TiniApp.zip
+          ls
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
